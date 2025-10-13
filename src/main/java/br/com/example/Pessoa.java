@@ -1,5 +1,7 @@
 package br.com.example;
 
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -8,11 +10,17 @@ public class Pessoa {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
-    
+
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "documento_id", referencedColumnName = "id")
     private Documento documento;
-    
+
+    @ManyToMany
+    @JoinTable(name = "pessoa_projeto", 
+    joinColumns = @JoinColumn(name = "pessoa_id"), 
+    inverseJoinColumns = @JoinColumn(name = "projeto_id"))
+    private List<Projeto> projetos;
+
     public Pessoa() {
     }
 
@@ -40,7 +48,12 @@ public class Pessoa {
         this.documento = documento;
     }
 
-    
-    
+    public List<Projeto> getProjetos() {
+        return projetos;
+    }
+
+    public void setProjetos(List<Projeto> projetos) {
+        this.projetos = projetos;
+    }
 
 }
